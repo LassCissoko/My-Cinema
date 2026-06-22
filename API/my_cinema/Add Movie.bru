@@ -1,0 +1,29 @@
+meta {
+  name: Add Movie
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{base_url}}?request=movies
+  body: multipartForm
+  auth: inherit
+}
+
+params:query {
+  request: movies
+}
+
+body:multipart-form {
+  titile: Spider Man @contentType(VARCHAR)
+  description: Film du comics @contentType(VARCHAR)
+  duration: 90 @contentType(INT)
+  release_year: 2023 @contentType(INT)
+  genre: Animation @contentType(VARCHAR)
+  director: Lassana Cissoko @contentType(VARCHAR)
+}
+
+settings {
+  encodeUrl: true
+  timeout: 0
+}
